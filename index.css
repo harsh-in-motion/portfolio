@@ -1136,9 +1136,22 @@ main {
     .about-video-frame:hover {
         transform: none;
         transition: none;
+        overflow: visible;
+    }
+
+    .about-video-frame {
+        height: auto;
+        aspect-ratio: 16 / 9;
     }
 
     .about-video-frame::after {
         display: none;
+    }
+
+    .about-video {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        border-radius: inherit;
     }
 }
