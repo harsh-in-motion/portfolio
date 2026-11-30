@@ -1107,6 +1107,11 @@ main {
 }
 
 @media (max-width: 768px) {
+    .page.active {
+        animation: none;
+        transform: none;
+    }
+
     body {
         animation: none;
         background-size: 100% 100%, 100% 100%, 100% 100%;
