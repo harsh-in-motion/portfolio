@@ -1105,3 +1105,35 @@ main {
         animation: visible-ambient-motion 5s ease-in-out infinite alternate;
     }
 }
+
+@media (max-width: 768px) {
+    body {
+        animation: none;
+        background-size: 100% 100%, 100% 100%, 100% 100%;
+    }
+
+    body::before {
+        inset: 0;
+        opacity: 0.45;
+        filter: none;
+        animation: none;
+    }
+
+    .about-card,
+    .about-video-frame,
+    .terms-card,
+    .frame-label {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .about-video-frame,
+    .about-video-frame:hover {
+        transform: none;
+        transition: none;
+    }
+
+    .about-video-frame::after {
+        display: none;
+    }
+}
