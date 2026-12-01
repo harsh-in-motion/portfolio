@@ -64,7 +64,6 @@ const videos = [
     "video6.mp4",
     "video7.mp4",
     "video8.mp4",
-    "video9.mp4"
 ];
 
 const video =
