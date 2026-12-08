@@ -92,14 +92,15 @@ document.getElementById("videoStatus");
 function resizeVideoFrame() {
     if (!video.videoWidth || !video.videoHeight) return;
 
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const isCompactViewport =
+        window.matchMedia("(max-width: 768px), (max-height: 500px)").matches;
     const availableWidth = Math.min(
         1000,
         wrapper.parentElement.clientWidth,
         window.innerWidth * 0.95
     );
-    const availableHeight = isMobile
-        ? Math.min(window.innerHeight * 0.7, window.innerHeight - 240)
+    const availableHeight = isCompactViewport
+        ? Math.min(window.innerHeight * 0.68, window.innerHeight - 180)
         : Math.min(window.innerHeight * 0.68, window.innerHeight - 300, 760);
     if (availableWidth <= 0 || availableHeight <= 0) return;
 
