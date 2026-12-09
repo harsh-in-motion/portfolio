@@ -72,6 +72,19 @@ document.getElementById("portfolioVideo");
 const aboutVideo =
 document.querySelector(".about-video");
 
+function updateAboutVideoEffects() {
+    const shouldPauseEffects =
+        window.matchMedia("(max-width: 680px)").matches &&
+        !aboutVideo.paused &&
+        !aboutVideo.ended;
+    document.body.classList.toggle("about-video-playing", shouldPauseEffects);
+}
+
+aboutVideo.addEventListener("play", updateAboutVideoEffects);
+aboutVideo.addEventListener("pause", updateAboutVideoEffects);
+aboutVideo.addEventListener("ended", updateAboutVideoEffects);
+window.addEventListener("resize", updateAboutVideoEffects);
+
 function stopVideos() {
     [video, aboutVideo].forEach(media => {
         if (media && !media.paused) {
