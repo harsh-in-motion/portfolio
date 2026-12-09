@@ -824,6 +824,17 @@ main {
 }
 
 @media (max-width: 680px) {
+    body.about-video-playing::after {
+        animation-play-state: paused;
+    }
+
+    body.about-video-playing .profile-ring,
+    body.about-video-playing .profile-ring::before,
+    body.about-video-playing .profile-ring::after,
+    body.about-video-playing .availability-dot {
+        animation-play-state: paused;
+    }
+
     .navbar {
         top: 12px;
         padding: 5px;
