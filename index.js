@@ -107,14 +107,19 @@ function resizeVideoFrame() {
 
     const isCompactViewport =
         window.matchMedia("(max-width: 768px), (max-height: 500px)").matches;
+    const isLandscapeViewport =
+        window.matchMedia("(max-height: 500px) and (orientation: landscape)").matches;
     const availableWidth = Math.min(
         1000,
         wrapper.parentElement.clientWidth,
         window.innerWidth * 0.95
     );
     const availableHeight = isCompactViewport
-        ? Math.min(window.innerHeight * 0.68, window.innerHeight - 180)
-        : Math.min(window.innerHeight * 0.68, window.innerHeight - 300, 760);
+        ? Math.min(
+            window.innerHeight * 0.68,
+            window.innerHeight - (isLandscapeViewport ? 260 : 280)
+        )
+        : Math.min(window.innerHeight * 0.68, window.innerHeight - 360, 760);
     if (availableWidth <= 0 || availableHeight <= 0) return;
 
     const scale = Math.min(
